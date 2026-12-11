@@ -1,7 +1,7 @@
 /**
  * The utopia-rs org banner: the docs site's cover (apps/crates/public/og.png)
  * set wide for a GitHub profile README. Same paper, ink, lockup, circuitry and
- * tagline; catalogue labels in the corners. Rendered at 2x with resvg in the
+ * tagline, in a hairline frame. Rendered at 2x with resvg in the
  * site's fonts.
  *
  *   bun scripts/banner.ts <appwrite checkout>/apps/crates profile/banner.png
@@ -45,16 +45,7 @@ const hot = [
   }</g>`
 }).join('')
 
-const label = (x: number, y: number, text: string, anchor = 'start') =>
-  `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Geist Mono" font-weight="500" font-size="12" letter-spacing="2.2" fill="${MUTE}">${text}</text>`
-
 const M = 28
-
-// The labels' ground: the circuitry clears around them.
-const quiet = [
-  [M + 8, M + 10, 190, 36], [W - M - 150, M + 10, 142, 36],
-  [M + 8, H - M - 46, 170, 36], [W - M - 245, H - M - 46, 237, 36],
-].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('')
 
 // Hairline frame with corner ticks, as the catalogue's rules.
 const tick = 10
@@ -69,8 +60,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
     <stop offset="0.28" stop-color="#000"/>
     <stop offset="0.75" stop-color="#fff"/>
   </radialGradient>
-  <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
-  <mask id="m"><rect width="${W}" height="${H}" fill="url(#fade)"/><g fill="#000" filter="url(#soft)">${quiet}</g></mask>
+  <mask id="m"><rect width="${W}" height="${H}" fill="url(#fade)"/></mask>
   <clipPath id="frame"><rect x="${M}" y="${M}" width="${W - 2 * M}" height="${H - 2 * M}"/></clipPath>
 </defs>
 <rect width="${W}" height="${H}" fill="${PAPER}"/>
@@ -80,10 +70,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
 </g>
 <rect x="${M}" y="${M}" width="${W - 2 * M}" height="${H - 2 * M}" fill="none" stroke="${RULE}" stroke-width="1"/>
 ${corners}
-${label(M + 22, M + 30, 'UTOPIA FOR RUST')}
-${label(W - M - 22, M + 30, 'OPEN SOURCE', 'end')}
-${label(M + 22, H - M - 20, 'UTOPIA-RS.DEV')}
-${label(W - M - 22, H - M - 20, 'MAINTAINED BY APPWRITE', 'end')}
 <g transform="translate(${lockupX} ${lockupY + 35 * scale}) scale(${scale})">${inner}</g>
 <text x="${W / 2}" y="${lockupY + 175 * scale + 86}" text-anchor="middle" font-family="Archivo SemiExpanded" font-weight="600" font-size="50" letter-spacing="-0.5" fill="${INK}">Run at speed of Rust,</text>
 <text x="${W / 2}" y="${lockupY + 175 * scale + 146}" text-anchor="middle" font-family="Archivo SemiExpanded" font-weight="600" font-size="50" letter-spacing="-0.5" fill="${MUTE}">one crate at a time<tspan fill="${DOT}">.</tspan></text>
